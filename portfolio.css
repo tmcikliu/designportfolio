@@ -1,0 +1,47 @@
+:root{--bg:#121312;--ink:#f3f1e9;--dim:#b4b4a9;--line:#ffffff30;--accent:#3E5BFF;--accent-end:#9B75FF;--accent-gradient:linear-gradient(90deg,var(--accent),var(--accent-end));--edge:clamp(20px,4.6vw,82px);--header:68px;--mono:'IBM Plex Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter Tight','PingFang SC','Microsoft YaHei',sans-serif}a{color:inherit;text-decoration:none}a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}h1,h2,h3,p{margin:0}section{scroll-margin-top:var(--header)}
+header{position:fixed;inset:0 0 auto;z-index:10;height:var(--header);padding:0 var(--edge);display:flex;align-items:center;justify-content:space-between;background:#121312f2;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:9px;font-weight:600;letter-spacing:.055em;font-size:21px}.brand svg{width:22px;fill:var(--accent)}nav{display:flex;height:100%;align-items:stretch;gap:clamp(14px,3.5vw,62px)}nav a{display:flex;align-items:center;position:relative;color:#fff;font-size:16px;white-space:nowrap}nav a[aria-current]{color:var(--accent)}nav a[aria-current]:after{content:'';position:absolute;height:2px;background:var(--accent-gradient);bottom:12px;left:-4px;right:-4px}
+.works{position:relative;padding:calc(var(--header) + 22px) var(--edge) 30px;background:var(--bg)}.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.heading h2,.info h2,.archive-bar h1{font-weight:400;line-height:1.05;letter-spacing:-.05em;font-size:clamp(34px,4.4vw,76px)}.heading small,.info small{color:var(--dim)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{position:relative;display:block;overflow:hidden;aspect-ratio:1.8;background:#30312e;border:1px solid var(--line);border-radius:4px}.card img{width:100%;height:100%;object-fit:cover;display:block}.tile-caption{position:absolute;inset:auto 0 0;display:flex;align-items:end;justify-content:space-between;padding:26px 14px 12px;background:linear-gradient(transparent,#000c)}.tile-caption small,.tile-caption strong{display:block}.tile-caption small{font-size:10px;color:#e1dfd8}.tile-caption strong{font-size:clamp(17px,1.8vw,32px);font-weight:500;letter-spacing:-.035em}.tile-caption i{font-style:normal}.card:hover,.card:focus-visible{border-color:var(--accent)}.card:is(:hover,:focus-visible,:active) i{color:var(--accent)}.info{padding:clamp(56px,8vw,128px) var(--edge);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.1fr;gap:40px}.info h2{margin-top:12px}.intro-text{max-width:36em;font-size:clamp(18px,2vw,30px);line-height:1.7}.info details{padding:17px 0;border-bottom:1px solid var(--line)}.info summary{cursor:pointer;font-size:18px}.info details p{line-height:1.8;color:var(--dim);margin-top:14px}
+small{font:500 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+::selection{background:var(--accent);color:white}
+nav a:is(:hover,:focus-visible,:active),
+.brand:is(:hover,:focus-visible,:active),
+.hero-bottom a:is(:hover,:focus-visible,:active),
+.return:is(:hover,:focus-visible,:active),
+.info summary:is(:hover,:focus-visible,:active),
+.info details[open] > summary{color:var(--accent)}
+.return:is(:hover,:focus-visible,:active){border-bottom-color:var(--accent)}
+.card:active{border-color:var(--accent)}
+@media(max-width:740px){
+  :root{--header:60px}.brand{font-size:18px}.brand svg{width:18px}
+  .info{grid-template-columns:1fr;gap:24px}.tile-caption{padding:15px 8px 7px}
+  .heading{margin-bottom:13px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+.subpage{min-height:100svh;background:#0a0b0c}
+.subpage main{padding-top:var(--header)}
+.subpage .works{background:transparent;padding-top:clamp(30px,6vw,90px)}
+.subpage .info{align-items:start;border:0}
+.subpage h1{font-weight:400;line-height:1.05;letter-spacing:-.05em;font-size:clamp(34px,4.4vw,76px)}
+
+@media(max-width:380px){
+  header{padding-inline:12px}
+  nav{gap:8px}
+}
+
+.intro-en{margin-top:1em;color:var(--dim);font-size:.8em;line-height:1.65}
+
+.card:is(:hover,:focus-visible) {border-color:transparent}
+.card:is(:hover,:focus-visible)::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  padding:2px;
+  background:var(--accent-gradient);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+}
